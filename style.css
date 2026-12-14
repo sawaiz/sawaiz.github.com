@@ -1,0 +1,138 @@
+:root {
+  color: #242323;
+  background: #faf9f5;
+  font: 100%/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --accent: #87412f;
+  --muted: #605e59;
+  --rule: #d7d4cb;
+  --gutter: clamp(2rem, 5vw, 7rem);
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, p { margin: 0 }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em }
+a:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+.home { display: grid; grid-template-columns: 54fr 46fr; min-height: 100svh }
+.home main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 5.5vh, 5rem) var(--gutter);
+  gap: 5rem;
+}
+header, figcaption, nav, .controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.location, figcaption, small, .eyebrow {
+  font: .78rem/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.location { color: var(--muted) }
+time:not(:empty)::before { content: ' / '; color: #9c998f; margin-inline: .35em }
+.intro { max-width: 37rem }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: normal }
+h1 { font-size: clamp(3.75rem, 7.6vw, 9.5rem); letter-spacing: -.052em; line-height: 1.06 }
+.home h1 { margin-left: -.04em; margin-bottom: .35em }
+.intro p {
+  max-width: 43ch;
+  font-size: clamp(1.05rem, 1.42vw, 1.42rem);
+  line-height: 1.55;
+  letter-spacing: -.017em;
+  color: #484640;
+  text-wrap: pretty;
+}
+.intro p + p { margin-top: .85em }
+nav { flex-wrap: wrap; gap: .75rem 1.25rem }
+nav a { text-decoration: none; padding-block: .4rem }
+nav a:hover { text-decoration: underline }
+.intro nav { justify-content: flex-start; gap: .5rem 1.6em; margin-top: 2rem; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500 }
+.intro a:not(.cv)::after { content: '↗' / ''; margin-left: .3em; font-weight: normal }
+.pages { border-top: 1px solid var(--rule); padding-top: 1.1rem; font-size: clamp(.88rem, 1.06vw, 1.05rem) }
+small { color: var(--muted); font-size: .72em }
+figure { position: relative; background: #777383 }
+figure > img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 6rem 3.2vw clamp(2rem, 5.5vh, 5rem);
+  background: linear-gradient(transparent, rgb(15 14 22 / .67));
+  color: white;
+}
+figcaption a { text-decoration: none }
+figcaption a:hover { color: white; text-decoration: underline }
+.controls { gap: .4rem; margin-right: -.7rem }
+button { cursor: pointer; border: 0; background: none; color: inherit; padding: 12px; display: flex; border-radius: 50% }
+button:hover { background: #ffffff25 }
+button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5 }
+@media (max-width: 1050px) {
+  :root { --gutter: 3.5vw }
+  .pages { gap: .5rem .85rem }
+}
+@media (max-width: 800px) {
+  :root { --gutter: 6vw }
+  .home { display: block }
+  .home main { padding-block: 1.6rem; gap: clamp(2rem, 7svh, 4rem) }
+  header img { width: 38px; height: 38px }
+  h1 { font-size: clamp(3rem, 14vw, 6rem) }
+  .intro nav { margin-top: 1.2rem }
+  .pages { justify-content: flex-start; column-gap: 1.4rem; padding-top: .8rem }
+  figure { height: clamp(21rem, 83vw, 60svh) }
+  figcaption { padding: 4rem var(--gutter) 1rem; font-size: .7rem }
+}
+@media (max-width: 440px) {
+  .pages { display: grid; grid-template-columns: 1fr 1fr; row-gap: .15rem }
+  .intro nav { column-gap: 4vw; font-size: .94rem }
+  .controls { gap: 0 }
+}
+
+/* Interior pages */
+.archive { max-width: 58rem; margin: auto; padding: 2rem var(--gutter) 5rem; box-sizing: content-box }
+.archive header { border-bottom: 1px solid var(--rule); padding-bottom: 1.4rem; margin-bottom: 3.6rem }
+.archive header a { display: flex; gap: .8rem; align-items: center; text-decoration: none }
+.archive h1 { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: .35em }
+.archive p { max-width: 68ch; margin: 1rem 0; color: #484640; text-wrap: pretty }
+.archive .lead { font-size: 1.2rem }
+.archive nav { justify-content: flex-start; margin: 2.2rem 0; gap: .55rem 1.4rem }
+.archive nav a { text-decoration: underline }
+.archive h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.12; letter-spacing: -.035em; margin: 1.2em 0 .58em }
+.archive .eyebrow, .archive li a:hover, .archive p a { color: var(--accent) }
+.archive ol { padding: 0; margin: 0; list-style: none }
+.archive li { border-top: 1px solid var(--rule); padding: 1rem 0; display: grid; grid-template-columns: 4rem 1fr; gap: .3rem }
+.archive li a { text-decoration: none }
+.archive li a:hover { text-decoration: underline }
+.archive li .eyebrow { padding-top: .3rem }
+.archive .paper { font-size: 1.12rem; line-height: 1.35; letter-spacing: -.01em }
+.archive .meta { display: block; font-size: .9rem; color: var(--muted); margin-top: .32rem }
+.archive .meta a { text-decoration: underline }
+.archive footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule) }
+@media (max-width: 540px) {
+  .archive li { grid-template-columns: 1fr }
+  .archive header { margin-bottom: 2rem }
+}
+
+.projects { max-width: 70rem }
+.collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.4rem, 5vw, 4.5rem) 4vw;
+  margin: 3rem 0 4rem;
+}
+article { display: flex; flex-direction: column; scroll-margin-top: 2rem }
+article img { width: 100%; aspect-ratio: 1.48; object-fit: cover; background: #eae8e3 }
+article img.model { object-fit: contain; padding-block: 4% }
+.projects h2 { margin: .6em 0 .36em; letter-spacing: -.04em }
+.projects p { margin: 0 0 1rem; font-size: 1.06rem }
+.links { display: flex; gap: .6rem 1.2rem; flex-wrap: wrap; margin-top: auto; font-size: .94rem }
+.links a { color: var(--accent) }
+.links a:hover { color: inherit }
+@media (max-width: 740px) {
+  .collection { grid-template-columns: 1fr; margin-top: 1.6rem }
+}
+@media (max-width: 360px) {
+  .intro nav { column-gap: 3.2vw; font-size: .875rem }
+}
+
+#muon3 img { background: #acacac }
