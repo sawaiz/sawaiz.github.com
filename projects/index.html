@@ -1,81 +1,57 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selected projects — Sawaiz Syed</title>
-  <meta name="description" content="Hardware projects by Sawaiz Syed. Explore the electronics, CAD files and build notes behind wearable LEDs, displays and a cosmic-ray telescope.">
-  <link rel="canonical" href="https://sawaizsyed.com/projects/">
-  <meta property="og:image" content="https://sawaizsyed.com/projects/halo-90.webp">
-  <link rel="icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../style.css">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected projects — Sawaiz Syed</title>
+<meta name="description" content="Sawaiz Syed’s hardware designs, from a cable-driven pen plotter to cosmic-ray detectors.">
+<link rel="canonical" href="https://sawaizsyed.com/projects/">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../viewer.js"></script>
 </head>
-<body class="archive projects" id="top">
-  <header>
-    <a href="../index.html"><img src="../safari-pinned-tab.svg" width="38" height="38" alt=""> Sawaiz Syed</a>
-    <a href="../cv.pdf">CV <small>PDF</small></a>
-  </header>
-  <main>
-    <h1>Selected projects</h1>
-    <div class="collection">
-      <article id="halo">
-        <img src="halo-90.webp" alt="A pair of circular green circuit boards in colorful cast earring cases">
-        <h2>HALO-90</h2>
-        <p>Each earring listens through a tiny microphone. A coin cell powers 90 LEDs that light up in time with the music. I designed the electronics and worked with MNT Research to bring the earrings to market.</p>
-        <div class="links">
-          <a href="https://github.com/openKolibri/halo-90">Technical manual</a>
-          <a href="https://shop.mntre.com/products/mnt-x-kolibri-halo-90-electronic-earrings">MNT Research</a>
-          <a href="https://hackaday.com/2021/04/17/a-halo-of-leds-for-every-ear/">Hackaday</a>
-        </div>
-      </article>
-      <article id="muon3">
-        <img class="model" src="muon3.webp" alt="Model of the Muon3 telescope showing four stacked detector tiles and a vertical circuit board">
-        <h2>Muon3</h2>
-        <p>What can we do with retired detector tiles from sPHENIX? At Georgia State, we’re turning them into cosmic-ray telescopes. When a muon crosses the stack, the electronics look for nearly simultaneous flashes in multiple tiles.</p>
-        <div class="links">
-          <a href="https://github.com/muonTelescope/muon3">Station design</a>
-          <a href="../research/index.html#cosmic">Related papers</a>
-        </div>
-      </article>
-      <article id="klais">
-        <img loading="lazy" src="klais-16.webp" alt="Linked black display panels with red LED segments and exposed metal fasteners">
-        <h2>Klais-16</h2>
-        <p>I wanted the lettering of old pinball machines at a scale you could read across a room. Stacked circuit boards shape the light from 128 LEDs into a single character. Join the panels to spell out a message.</p>
-        <div class="links">
-          <a href="https://github.com/openKolibri/klais-16">Build notes</a>
-          <a href="https://certification.oshwa.org/de000087.html">OSHWA certification</a>
-        </div>
-      </article>
-      <article id="sakura">
-        <img loading="lazy" src="sakura.webp" alt="A printed planter with a pale branching tree and a colorful bouquet of LEGO flowers">
-        <h2>Sakura Planter</h2>
-        <p>I combined two LEGO flower sets in a 3D-printed planter. A flexible insert holds the stems in place, and the printed branches carry the cherry blossoms. I built a 3D guide so you can rotate the arrangement at each step.</p>
-        <div class="links">
-          <a href="https://sawaizsyed.com/sakuraPlanter/">3D assembly guide</a>
-          <a href="https://github.com/sawaiz/sakuraPlanter">Print files</a>
-        </div>
-      </article>
-      <article id="art-deco">
-        <img loading="lazy" src="art-deco.webp" alt="Close-up of a pointed Art Deco earring with LEDs along a flexible circuit board">
-        <h2>Art Deco earrings</h2>
-        <p>These earrings turn movement into color. Each axis of motion controls a different color channel, and the light travels down the flexible circuit board, leaving a short trail of the wearer’s movements.</p>
-        <div class="links">
-          <a href="https://github.com/sawaiz/artDecoEarrings">Design and prototypes</a>
-          <a href="https://hackaday.com/2020/05/24/flexible-pcb-earrings-put-the-art-in-art-deco/">Hackaday</a>
-        </div>
-      </article>
-      <article id="split-flap">
-        <img class="model" loading="lazy" src="split-flap.webp" alt="A single split-flap display module showing the letter A, with its gears visible through the housing">
-        <h2>Split-flap display</h2>
-        <p>I missed the sound of a station departure board changing. Each module flips through a stack of cards on a shaft that runs on skateboard bearings. Magnets line up neighboring modules so the electrical contacts meet.</p>
-        <div class="links">
-          <a href="https://github.com/sawaiz/splitFlapDisplay">Mechanism and electronics</a>
-        </div>
-      </article>
-    </div>
-  </main>
-  <footer>
-    <nav aria-label="More"><a href="../index.html">Home</a><a href="../research/index.html">Research</a><a href="https://github.com/sawaiz">More on GitHub</a><a href="#top">Back to top ↑</a></nav>
-  </footer>
-</body>
-</html>
+<body class="archive portfolio" id="top">
+<header><a href="../index.html"><img src="../safari-pinned-tab.svg" width="38" height="38" alt=""> Sawaiz Syed</a>
+<nav aria-label="Portfolio"><a href="../projects/index.html" aria-current="page">Projects</a><a href="../research/index.html">Research</a><a href="../photography/index.html">Photography</a><a href="../cv.pdf">CV <small>PDF</small></a></nav></header>
+<main>
+<h1>Selected projects</h1>
+<div class="index">
+<article id="halo"><a href="halo/index.html">
+<div><img src="halo/cover.webp" alt="Pairs of boards and empty cases laid out for assembly." width="910" height="683" fetchpriority="high" decoding="async"></div><span class="eyebrow">Wearable electronics</span><h2>HALO-90</h2></a>
+<p>A microphone, a coin cell and 90 LEDs in each earring.</p></article>
+<article id="geiger"><a href="geiger/index.html">
+<div><img src="geiger/cover.webp" alt="Four Geiger V6 boards inside transparent tubes, photographed in 2015." width="910" height="605" fetchpriority="high" decoding="async"></div><span class="eyebrow">Radiation monitoring</span><h2>Geiger counters</h2></a>
+<p>From a breadboard to four instruments in transparent housings.</p></article>
+<article id="klais"><a href="klais/index.html">
+<div><img src="klais/cover.webp" alt="Five linked modules spelling “Hello” on the workbench." width="910" height="683" loading="lazy" decoding="async"></div><span class="eyebrow">Modular display</span><h2>Klais-16</h2></a>
+<p>The lettering of a pinball machine, built one layer at a time.</p></article>
+<article id="plotter"><a href="plotter/index.html">
+<div><img src="plotter/cover.webp" alt="The suspended pen carrier partway through a drawing." width="816" height="612" loading="lazy" decoding="async"></div><span class="eyebrow">Drawing machines</span><h2>A hanging plotter</h2></a>
+<p>Two cords, a pen and a vertical sheet of paper.</p></article>
+<article id="muon3"><a href="muon3/index.html">
+<div><img src="muon3/cover.webp" alt="Light traveling through crossed detector samples, 2016." width="910" height="681" loading="lazy" decoding="async"></div><span class="eyebrow">Particle detectors</span><h2>Cosmic-ray telescopes</h2></a>
+<p>A succession of telescope frames, from early lab tests to Muon3.</p></article>
+<article id="readout"><a href="readout/index.html">
+<div><img src="readout/cover.webp" alt="Green cables fan out from a stack of boards on the bench." width="910" height="606" loading="lazy" decoding="async"></div><span class="eyebrow">Detector electronics</span><h2>From light to pulses</h2></a>
+<p>Optical fibers, silicon photomultipliers and coincidence counting.</p></article>
+<article id="travel-adapter"><a href="travel-adapter/index.html">
+<div><img src="travel-adapter/cover.webp" alt="The short cable soldered to the USB-C board." width="910" height="683" loading="lazy" decoding="async"></div><span class="eyebrow">Power electronics</span><h2>A USB-C travel adapter</h2></a>
+<p>A charging connector small enough to stay in a toothbrush case.</p></article>
+<article id="art-deco"><a href="art-deco/index.html">
+<div><img src="art-deco.webp" alt="The narrow flexible circuit in an Art Deco earring." width="1100" height="637" loading="lazy" decoding="async"></div><span class="eyebrow">Flexible circuits</span><h2>Art Deco earrings</h2></a>
+<p>Movement controls three channels of color.</p></article>
+<article id="split-flap"><a href="split-flap/index.html">
+<div><img src="split-flap.webp" alt="A single display module showing the letter A." width="1100" height="1100" loading="lazy" decoding="async"></div><span class="eyebrow">Mechanical display</span><h2>Split-flap display</h2></a>
+<p>A single character with the sound of a station departure board.</p></article>
+<article id="printing"><a href="printing/index.html">
+<div><img src="printing/cover.webp" alt="The green enclosure with the connectors visible at the end." width="910" height="606" loading="lazy" decoding="async"></div><span class="eyebrow">Fabrication</span><h2>Printing an enclosure</h2></a>
+<p>A bright green computer case on a delta printer.</p></article>
+<article id="sakura"><a href="sakura/index.html">
+<div><img src="sakura.webp" alt="The finished arrangement with the branches supporting the blossoms." width="1100" height="734" loading="lazy" decoding="async"></div><span class="eyebrow">Printed objects</span><h2>Sakura Planter</h2></a>
+<p>A branching support for two LEGO flower sets.</p></article>
+<article id="scanning"><a href="scanning/index.html">
+<div><img src="scanning/cover.webp" alt="The camera and light table beside a monitor at dusk." width="910" height="683" loading="lazy" decoding="async"></div><span class="eyebrow">Photography tools</span><h2>Digitizing film</h2></a>
+<p>A camera, a copy stand and a plane of light.</p></article></div>
+</main>
+<footer><nav aria-label="More"><a href="../index.html">Home</a><a href="../projects/index.html">All projects</a><a href="mailto:sawaiz@sawaizsyed.com">Email</a><a href="#top">Back to top ↑</a></nav></footer>
+</body></html>

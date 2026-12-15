@@ -1,0 +1,75 @@
+/* Project and photography pages share the home page's type and colors. */
+.portfolio{max-width:76rem;padding-bottom:3rem}
+.portfolio header{margin-bottom:clamp(2rem,5vw,5rem);gap:1rem}
+.portfolio header nav{margin:0;justify-content:flex-end;gap:clamp(.65rem,2.1vw,2rem);font-size:.95rem}
+.portfolio header a[aria-current]{color:var(--accent);text-decoration:underline}
+.portfolio h1{max-width:17ch;margin:.14em 0 .36em;line-height:1.04;font-size:clamp(3.2rem,7.3vw,6.8rem);text-wrap:balance}
+.portfolio p.lead{max-width:53ch;font-size:clamp(1.09rem,1.7vw,1.42rem);margin-bottom:2rem;line-height:1.49}
+.portfolio .eyebrow{display:block;color:var(--accent);letter-spacing:.085em}
+.portfolio .eyebrow a{text-decoration:none}
+.portfolio .eyebrow a:hover{text-decoration:underline}
+.portfolio .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem) clamp(1.4rem,3vw,3rem);margin:clamp(2rem,4vw,4rem) 0}
+.portfolio .index article{scroll-margin:2rem;display:block}
+.portfolio .index a{display:block;text-decoration:none}
+.portfolio .index div{overflow:hidden;background:#eae8e3}
+.portfolio .index img{display:block;aspect-ratio:1.48;width:100%;height:auto;object-fit:cover;transition:transform .4s}
+.portfolio .index a:hover img{transform:scale(1.025)}
+.index .eyebrow{margin-top:1.35rem}
+.portfolio h2{margin:.35em 0 .4em;font-size:clamp(2rem,3.8vw,3rem)}
+.portfolio .index h2:after{content:" ↗" / "";font-family:Helvetica,sans-serif;font-size:.57em;vertical-align:.25em;color:var(--accent)}
+.index p{max-width:47ch;margin:0;font-size:1.04rem}
+.portfolio figure{background:none;height:auto}
+.portfolio figure img{display:block;width:100%;height:auto}
+.portfolio figure a{display:block;cursor:zoom-in}
+.portfolio figcaption{position:static;background:none;color:var(--muted);padding:.85rem 0 0;letter-spacing:0;font:normal .95rem/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:none;display:block}
+.portfolio .feature{margin:2.6rem 0 3rem}
+.feature img{max-height:80svh;object-fit:contain;object-position:left center}
+.portfolio .words{margin:clamp(3rem,6vw,5.25rem) 0 2rem;display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;align-items:start;border-top:1px solid var(--rule);padding-top:2rem}
+.words h2,.words p{margin:0}
+.words p{font-size:clamp(1.04rem,1.5vw,1.24rem);max-width:52ch}
+.portfolio .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.7rem);margin-bottom:2.5rem;align-items:start}
+.portfolio .spread.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portfolio .spread.solo{display:block;max-width:58rem;margin-inline:auto}
+.portfolio .spread img{max-height:78svh;object-fit:contain;object-position:top left}
+.portfolio .further{border-top:1px solid var(--rule);margin:3rem 0;padding-top:1.3rem}
+.portfolio .further nav{margin:.6rem 0;gap:.45rem 1.7rem}
+.portfolio .turn{border-top:1px solid var(--rule);margin-top:clamp(3rem,7vw,6rem);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.turn a{text-decoration:none;font:normal clamp(1.25rem,3vw,2rem)/1.28 Georgia,serif;letter-spacing:-.03em}
+.turn a:last-child{text-align:right}
+.turn span{margin-bottom:.55rem}
+.portfolio footer{padding-top:.2rem;margin-top:1rem}
+.portfolio footer nav{margin:1rem 0;font-size:.94rem}
+.portfolio .sequence{display:grid;gap:clamp(2rem,6vw,6rem);margin:3.2rem 0}
+.sequence img{max-height:88svh;object-fit:contain;object-position:center}
+.sequence figcaption{text-align:center}
+.portfolio .sequence .spread{margin:0;align-items:center}
+.sequence .spread img{object-position:center}
+.viewer{color:#fff;background:#131416;border:none;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:#131416}
+.viewer img{min-height:0;flex:1;display:block;width:100%;object-fit:contain;padding:0 2vw}
+.viewer form,.viewer .bottom{display:flex;align-items:center;justify-content:space-between;padding:.55rem 2vw;gap:1rem;margin:0}
+.viewer .bottom{padding-bottom:max(.8rem,env(safe-area-inset-bottom))}
+.viewer button{border-radius:0;font:1rem/1.25 Helvetica,sans-serif}
+.viewer .label{font-size:.95rem;text-align:center;max-width:60ch}
+.viewer .count{font:normal .82rem/1.4 monospace;margin-left:.85rem}
+body:has(dialog[open]){overflow:hidden}
+@media (max-width:760px){
+.portfolio header{align-items:flex-start;flex-direction:column;padding-bottom:1rem}
+.portfolio header nav{justify-content:flex-start;row-gap:.3rem;column-gap:1.1rem;font-size:.89rem}
+.portfolio .words,.portfolio .index{grid-template-columns:minmax(0,1fr)}
+.portfolio .words{gap:.65rem}
+.portfolio .spread,.portfolio .spread.trio{grid-template-columns:minmax(0,1fr);gap:1.85rem}
+.portfolio .spread img,.feature img{object-position:center}
+.portfolio .index h2{font-size:2.25rem}
+.portfolio .sequence{gap:2.4rem;margin-top:2rem}
+.portfolio .feature{margin-top:1.8rem}
+.viewer .label{font-size:.86rem}
+.viewer .bottom{gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){.portfolio .index a:hover img{transform:none}}
+.portfolio video{display:block;width:100%;height:auto;background:#111}
+.portfolio .viewer [hidden]{display:none}
+.portfolio #split-flap .index img,.portfolio #split-flap img{object-fit:contain}
+.portfolio .index #riga img{object-position:50% 46%}
+.portfolio .index #travel-adapter img{object-position:50% 54%}
