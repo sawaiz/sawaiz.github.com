@@ -73,3 +73,15 @@ body:has(dialog[open]){overflow:hidden}
 .portfolio #split-flap .index img,.portfolio #split-flap img{object-fit:contain}
 .portfolio .index #riga img{object-position:50% 46%}
 .portfolio .index #travel-adapter img{object-position:50% 54%}
+
+/* Detector design and beam-test chapters */
+.mrich section{border-top:1px solid var(--rule);margin-top:4rem;padding-top:2.4rem;scroll-margin-top:1rem}
+.mrich .words{margin:0 0 2rem}
+.mrich .words h2{margin-top:.18em}
+.mrich .spread{align-items:center}
+.mrich .spread img{max-height:58svh;object-position:center}
+.mrich .feature img{object-position:center}
+.mrich h1{max-width:none}
+.mrich header{margin-bottom:3rem}
+.mrich .lead{max-width:60ch}
+.mrich .feature{margin-top:2rem}
