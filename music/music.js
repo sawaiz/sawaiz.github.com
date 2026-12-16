@@ -53,20 +53,16 @@
   const counter = document.querySelector('#matches');
   const fold = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const entries = Array.from(list.children, row => ({
-    row, name: fold(row.firstElementChild.textContent), titles: Number(row.lastElementChild.textContent)
+    row, name: fold(row.firstElementChild.textContent)
   }));
   function filter() {
     const query = fold(search.value);
-    let matches = 0, titles = 0;
+    let matches = 0;
     for (const entry of entries) {
       entry.row.hidden = !entry.name.includes(query);
-      if (!entry.row.hidden) {
-        matches++;
-        titles += entry.titles;
-      }
+      if (!entry.row.hidden) matches++;
     }
-    counter.textContent = matches ? matches + (matches === 1 ? ' artist credit' : ' artist credits') : 'No matches';
-    counter.nextElementSibling.textContent = titles.toLocaleString('en-US') + (titles === 1 ? ' title' : ' titles');
+    counter.textContent = matches ? matches + (matches === 1 ? ' credit' : ' credits') : 'No matches';
     list.scrollTop = 0;
   }
   search.hidden = false;

@@ -70,9 +70,11 @@
 .collection-music label { font-size: .96rem }
 #find { width: 100%; font: inherit; margin: .55rem 0 1rem; padding: .7rem .85rem; background: transparent; color: inherit; border: 1px solid #99958e; border-radius: .2rem }
 #find::placeholder { color: var(--muted) }
-.summary { display: flex; justify-content: space-between; font-size: .88rem; color: var(--muted); margin: .25rem 0 .7rem }
+.summary, #results li { display: grid; grid-template-columns: minmax(0,1fr) 3.2rem 3.3rem; gap: .75rem; padding-right: .55rem }
+.summary span:not(:first-child) { text-align: right }
+.summary { font-size: .88rem; color: var(--muted); margin: .25rem 0 .7rem }
 #results { height: 15.8rem; overflow: auto; scrollbar-color: #b6b0a7 transparent; border-bottom: 1px solid var(--rule) }
-#results li { display: flex; justify-content: space-between; gap: 1.1rem; padding: .54rem .4rem .54rem 0; overflow-wrap: anywhere }
+#results li { padding-block: .54rem; overflow-wrap: anywhere }
 #results li[hidden] { display: none }
 @media (max-width: 790px) {
   .collection-music { grid-template-columns: 1fr; gap: 2rem }
