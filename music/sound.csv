@@ -1,0 +1,4 @@
+song_group,song_count,median_tempo_bpm,estimated_major_key_percent,median_preview_loudness_dbfs,median_spectral_centroid_hz,median_beat_steadiness,median_length_seconds
+Top 100 songs,100,123,79,-11.3,2153,0.44,205
+Songs with 2 to 4 recorded plays,712,117.5,78,-9.8,2072,0.4,215
+All analysed songs,1474,117.5,79,-10.1,2101,0.41,213

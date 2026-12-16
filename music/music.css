@@ -1,0 +1,83 @@
+.music { max-width: 67rem }
+.music header { gap: 1.5rem; margin-bottom: 0 }
+.music header nav { margin: 0; gap: .6rem 1.5rem; font-size: .94rem }
+.music header nav a { text-decoration: none }
+.music header nav a:hover { text-decoration: underline }
+.music .intro-music {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(2.8rem, 5vw, 5rem) 0;
+}
+.music h1 { margin: .1em 0 .22em; font-size: clamp(4.5rem, 8.6vw, 7.4rem); line-height: 1.02 }
+.music .lead { max-width: 41ch; font-size: clamp(1.14rem, 1.6vw, 1.42rem); line-height: 1.46 }
+.music .totals { margin: 1.6rem 0 0; font-size: .95rem; color: var(--muted) }
+.sleeve { width: 100%; max-width: 24rem; justify-self: center }
+.disc {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #1c1c1b, inset 0 0 0 4px #484744, 3px 7px 10px #2b231e26;
+  background:
+    repeating-radial-gradient(circle closest-side, #1110 0 1.2px, #ffffff16 1.4px 1.8px, #0004 2px 2.7px),
+    radial-gradient(circle closest-side, transparent 56%, #0009 56.3%, transparent 57%, transparent 69%, #000b 69.3%, transparent 70%, transparent 83%, #0008 83.3%, transparent 84%, transparent 93%, #0008 93.3%, transparent 94%),
+    conic-gradient(from 25deg, #121211, #252423 13%, #111 18%, #575650 25%, #222 30%, #101010 40%, #191918 55%, #353431 61%, #121212 67%, #575650 74%, #181717 84%, #121211);
+}
+.label { width: 42%; border-radius: 50%; background: #ad4b31; box-shadow: 0 0 0 4px #131313, 0 0 0 6px #333; color: #fff0d6 }
+.label::after { content: ''; position: absolute; width: 2.7%; aspect-ratio: 1; border-radius: 50%; background: #faf9f5; box-shadow: inset 1px 2px 2px #3517087a; top: 50%; left: 50%; transform: translate(-50%,-50%) }
+.label svg { display: block; width: 100%; fill: currentColor; text-anchor: middle; font: bold 9px Helvetica, sans-serif; letter-spacing: 1.1px }
+.label .bpm { font: 39px Georgia, serif; letter-spacing: -2px }
+.label .unit { font-size: 15px; letter-spacing: 3px }
+.label .edition { font: 10px monospace }
+.music section h2 { margin: 0 0 .4em; font-size: clamp(2rem, 3vw, 2.65rem) }
+.charts, .tempo { display: grid; grid-template-columns: 1fr 1fr; gap: 8% }
+.charts, .tempo, .notes, .collection-music { border-top: 1px solid var(--rule); padding: 3rem 0 }
+.music .charts section > p { font-size: .92rem; color: var(--muted); margin: 0 0 1.4rem }
+.music .charts li { grid-template-columns: minmax(0, 1fr) 34% 4rem; align-items: center; padding: .8rem 0; gap: .8rem }
+.music .charts li a:hover { color: var(--accent) }
+.meter { display: block; height: .42rem; background: #ebe6df }
+.meter i { display: block; height: 100%; background: var(--accent) }
+.charts section + section i { background: #436a63 }
+.number, .row { font-variant-numeric: tabular-nums }
+.number { text-align: right }
+.music .tempo h2 { margin-top: .35em }
+.tempo p:last-child { margin-bottom: 0 }
+.compare { align-self: center }
+.row { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: .4rem; padding: .8rem 0; border-bottom: 1px solid var(--rule) }
+.clicks:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem }
+.clicks button { border-radius: 2rem; border: 1px solid var(--rule); font: inherit; font-size: .92rem; align-items: center; gap: .4rem; padding: .6rem .9rem }
+.clicks button::before { content: ''; height: .7rem; width: .62rem; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%) }
+.clicks button:hover { border-color: var(--accent) }
+.clicks button[aria-pressed=true] { background: var(--accent); color: white }
+.clicks button[aria-pressed=true]::before { clip-path: none }
+.music .notes { padding-bottom: 0 }
+.music .notes p { font-size: .98rem; max-width: 75ch }
+.music .notes nav, .music footer nav { margin: 1.1rem 0; font-size: .95rem }
+@media (max-width: 790px) {
+  .music { padding-top: 1.4rem; padding-bottom: 1.5rem }
+  .music header { flex-wrap: wrap; gap: .9rem; padding-bottom: .95rem }
+  .music header nav { column-gap: 1rem; font-size: .88rem }
+  .music .intro-music { grid-template-columns: 1fr; gap: 1.8rem; padding: 2.4rem 0 }
+  .music .totals { font-size: .86rem; margin-top: 1rem }
+  .sleeve { width: min(66vw, 18rem) }
+  .charts, .tempo { grid-template-columns: 1fr; gap: 2.4rem }
+  .charts, .tempo, .notes, .collection-music { padding: 2.2rem 0 }
+  .music .charts li { grid-template-columns: 1fr 27% 3.2rem; gap: .55rem; font-size: .96rem }
+  .tempo { gap: 1rem }
+}
+.collection-music { display: grid; grid-template-columns: 1fr 1fr; gap: 8% }
+.music .collection-music h2 { margin-top: .35em }
+.collection-music a { display: inline-block; margin-top: .7rem }
+.collection-music label { font-size: .96rem }
+#find { width: 100%; font: inherit; margin: .55rem 0 1rem; padding: .7rem .85rem; background: transparent; color: inherit; border: 1px solid #99958e; border-radius: .2rem }
+#find::placeholder { color: var(--muted) }
+.summary { display: flex; justify-content: space-between; font-size: .88rem; color: var(--muted); margin: .25rem 0 .7rem }
+#results { height: 15.8rem; overflow: auto; scrollbar-color: #b6b0a7 transparent; border-bottom: 1px solid var(--rule) }
+#results li { display: flex; justify-content: space-between; gap: 1.1rem; padding: .54rem .4rem .54rem 0; overflow-wrap: anywhere }
+#results li[hidden] { display: none }
+@media (max-width: 790px) {
+  .collection-music { grid-template-columns: 1fr; gap: 2rem }
+}
+@media (min-width: 791px) {
+  .music .charts { grid-template-rows: auto auto auto; row-gap: 0 }
+  .music .charts section { grid-row: span 3; display: grid; grid-template-rows: subgrid }
+}
