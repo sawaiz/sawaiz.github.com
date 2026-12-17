@@ -75,22 +75,29 @@ body:has(dialog[open]){overflow:hidden}
 .portfolio .index #travel-adapter img{object-position:50% 54%}
 
 /* Detector design and beam-test chapters */
-:is(.mrich,.muon) section{border-top:1px solid var(--rule);margin-top:4rem;padding-top:2.4rem;scroll-margin-top:1rem}
-:is(.mrich,.muon) .words{margin:0 0 2rem}
-:is(.mrich,.muon) .words h2{margin-top:.18em}
-:is(.mrich,.muon) .spread{align-items:center}
-:is(.mrich,.muon) .spread img{max-height:58svh;object-position:center}
-:is(.mrich,.muon) .feature img{object-position:center}
-:is(.mrich,.muon) h1{max-width:none}
-:is(.mrich,.muon) header{margin-bottom:3rem}
-:is(.mrich,.muon) .lead{max-width:60ch}
-:is(.mrich,.muon) .feature{margin-top:2rem}
+:is(.mrich,.muon,.phenix,.kolibri) section{border-top:1px solid var(--rule);margin-top:4rem;padding-top:2.4rem;scroll-margin-top:1rem}
+:is(.mrich,.muon,.phenix,.kolibri) .words{margin:0 0 2rem}
+:is(.mrich,.muon,.phenix,.kolibri) .words h2{margin-top:.18em}
+:is(.mrich,.muon,.phenix,.kolibri) .spread{align-items:center}
+:is(.mrich,.muon,.phenix,.kolibri) .spread img{max-height:58svh;object-position:center}
+:is(.mrich,.muon,.phenix,.kolibri) .feature img{object-position:center}
+:is(.mrich,.muon,.phenix,.kolibri) h1{max-width:none}
+:is(.mrich,.muon,.phenix,.kolibri) header{margin-bottom:3rem}
+:is(.mrich,.muon,.phenix,.kolibri) .lead{max-width:60ch}
+:is(.mrich,.muon,.phenix,.kolibri) .feature{margin-top:2rem}
 
-.muon .words{border-top:0;padding-top:0}
-.muon .spread + .words{margin-top:3rem}
+:is(.muon,.phenix,.kolibri) .words{border-top:0;padding-top:0}
+:is(.muon,.phenix,.kolibri) .spread + .words{margin-top:3rem}
 .muon .spread video{aspect-ratio:16/9}
 .muon .feature{max-width:90.9svh;margin-inline:auto}
 .muon .feature img{max-height:none}
 @media (max-width:480px){.muon nav[aria-label="Chapters"]{gap:.15rem .95rem;font-size:.88rem}}
 .muon #muon3 .spread.solo img{max-height:none}
 .muon .spread.solo:has(video){max-width:65rem}
+
+.phenix .feature{max-width:106svh;margin-inline:auto}
+.kolibri .feature{max-width:95svh;margin-inline:auto}
+:is(.phenix,.kolibri) .feature img{max-height:none}
+.kolibri .spread video{width:auto;max-width:100%;height:auto;max-height:58svh;margin-inline:auto}
+.kolibri .spread figure{min-width:0}
+@media (max-width:540px){:is(.phenix,.kolibri) nav[aria-label="Chapters"]{gap:.15rem .95rem;font-size:.9rem}}
