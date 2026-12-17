@@ -1,0 +1,122 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.600
+[Chime] Welcome!
+
+00:00:01.600 --> 00:00:06.100
+Let's build a Muon3 muon detector
+in six simple steps.
+
+00:00:06.500 --> 00:00:10.600
+You'll need your matching tiles,
+the printed frame and case,
+
+00:00:10.800 --> 00:00:15.100
+the board from JLC,
+M3 screws with heat-set inserts,
+
+00:00:15.200 --> 00:00:18.200
+and one short coax cable for each tile.
+
+00:00:18.700 --> 00:00:21.500
+[Chime] Step one. The tiles.
+
+00:00:21.900 --> 00:00:25.400
+Lay the fiber into its groove
+as one closed loop
+
+00:00:25.500 --> 00:00:28.200
+and polish both ends flush with the edge.
+
+00:00:28.500 --> 00:00:30.800
+Then add the reflector and the wrap,
+
+00:00:30.800 --> 00:00:33.700
+and glue the coupler
+over both fiber ends.
+
+00:00:34.200 --> 00:00:36.800
+[Chime] Step two. The frame.
+
+00:00:37.100 --> 00:00:40.100
+Slide four rods through the corner clips,
+
+00:00:40.100 --> 00:00:43.600
+then stack spacer, tile, spacer.
+
+00:00:43.900 --> 00:00:46.300
+The clips hold each tile by its corners,
+
+00:00:46.300 --> 00:00:49.500
+so you never, ever need to drill a tile.
+
+00:00:49.940 --> 00:00:52.600
+[Chime] Step three. The back plate.
+
+00:00:52.900 --> 00:00:57.400
+Slide the three bars onto the back rods
+in the gaps between the tiles.
+
+00:00:57.750 --> 00:01:00.850
+That leaves room for every cable
+to pass through.
+
+00:01:01.280 --> 00:01:04.000
+[Chime] Step four. The electronics.
+
+00:01:04.300 --> 00:01:07.800
+Press the heat-set inserts
+into the three case bases
+
+00:01:07.800 --> 00:01:09.800
+and lower the board in.
+
+00:01:10.100 --> 00:01:12.600
+Close the lids with thirteen screws,
+
+00:01:12.700 --> 00:01:16.100
+then fasten each segment to the bars
+with ten more.
+
+00:01:16.540 --> 00:01:19.100
+[Chime] Step five. The cables.
+
+00:01:19.500 --> 00:01:22.800
+Plug each coax onto its tile's SiPM board,
+
+00:01:22.800 --> 00:01:25.100
+thread it through the notch in the lid,
+
+00:01:25.100 --> 00:01:27.350
+and click it onto the matching jack.
+
+00:01:27.750 --> 00:01:30.000
+Then stick the antenna on the lid
+
+00:01:30.000 --> 00:01:33.200
+and click its pigtail onto the ESP32.
+
+00:01:33.640 --> 00:01:36.100
+[Chime] Step six. The test.
+
+00:01:36.300 --> 00:01:39.050
+Plug in USB and run the board test.
+
+00:01:39.100 --> 00:01:40.650
+It takes two minutes.
+
+00:01:41.000 --> 00:01:43.200
+Then calibrate each tile.
+
+00:01:43.500 --> 00:01:45.350
+And one important warning.
+
+00:01:45.500 --> 00:01:48.750
+Never clip a scope ground
+onto a U.FL shell.
+
+00:01:48.850 --> 00:01:50.750
+It carries the bias voltage.
+
+00:01:51.600 --> 00:01:53.700
+That's it! You're done.
