@@ -1,0 +1,4 @@
+period,plays,songs,artists,library_plays,library_pct,genre_plays,pop_pct,country_pct,alternative_pct,audio_plays,audio_pct,median_bpm,major_pct,median_dbfs,median_centroid_hz,median_pulse,median_duration_s,top_10_artist_pct
+all,17471,5979,2200,1482,8.48,15069,57.34,11.23,10.24,12291,70.35,117.5,79.6,-10.73,2127.0,0.42,212.0,35.04
+Jan-Sep 2025,8156,3213,1107,791,9.7,6681,60.03,8.38,9.93,5856,71.8,117.5,78.45,-10.88,2103.2,0.42,213.0,37.22
+Jan-Sep 2026,5075,2240,959,438,8.63,4832,51.51,18.81,9.27,3814,75.15,123.0,81.25,-10.72,2161.5,0.43,212.0,37.91

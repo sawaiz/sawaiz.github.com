@@ -70,3 +70,19 @@
   search.addEventListener('input', filter);
   filter();
 })();
+
+(() => {
+  const toggles = document.querySelector('.modes');
+  if (!toggles) return;
+  const buttons = toggles.querySelectorAll('button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) {
+        const selected = item === button;
+        item.setAttribute('aria-pressed', String(selected));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      }
+    });
+  }
+  toggles.hidden = false;
+})();
