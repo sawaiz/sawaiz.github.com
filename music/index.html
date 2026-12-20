@@ -45,7 +45,7 @@
     </div>
 
     <nav class="chapters" aria-label="Music sections">
-      <a href="#changes">Over time</a><a href="#sound">Audio</a><a href="#lyrics">Lyrics</a><a href="#library">My collection</a><a href="#data">Data</a>
+      <a href="#changes">Over time</a><a href="#sound">Audio</a><a href="#lyrics">Lyrics</a><a href="#vinyl">Vinyl</a><a href="#library">Digital library</a><a href="#data">Data</a>
     </nav>
     <div class="charts">
       <section>
@@ -252,10 +252,89 @@
       </details>
     </section>
 
+    <section class="study" id="vinyl">
+      <span class="eyebrow">Vinyl &nbsp; / &nbsp; 46 releases</span>
+      <h2>One shelf, three different leaders</h2>
+      <p>This shelf mixes my records with my brother’s. Taylor Swift takes up the most space, with ten of the 46 releases I could identify. Four albums appear twice, once in the original version and once as Taylor’s Version.</p>
+      <div class="columns">
+        <div>
+          <div class="modes" role="group" aria-label="Rank artists from the vinyl shelf" hidden><button type="button" aria-controls="rank-1" aria-pressed="true">Vinyl</button><button type="button" aria-controls="rank-2" aria-pressed="false">Digital library</button><button type="button" aria-controls="rank-3" aria-pressed="false">YouTube Music</button></div>
+          <div class="record-rank"><div id="rank-1"><p class="fine">Releases on vinyl · Artists with multiple releases</p><ol><li><span>Taylor Swift</span><strong>10</strong><div aria-hidden="true" style="width:100.00%"></div></li><li><span>Angels &amp; Airwaves</span><strong>2</strong><div aria-hidden="true" style="width:20.00%"></div></li><li><span>CHVRCHES</span><strong>2</strong><div aria-hidden="true" style="width:20.00%"></div></li><li><span>Hailey Whitters</span><strong>2</strong><div aria-hidden="true" style="width:20.00%"></div></li></ol></div><div id="rank-2"><p class="fine">Distinct titles in my digital library · Top five</p><ol><li><span>The Beatles</span><strong>221</strong><div aria-hidden="true" style="width:100.00%"></div></li><li><span>Taylor Swift</span><strong>110</strong><div aria-hidden="true" style="width:49.77%"></div></li><li><span>Norah Jones</span><strong>66</strong><div aria-hidden="true" style="width:29.86%"></div></li><li><span>Dido</span><strong>58</strong><div aria-hidden="true" style="width:26.24%"></div></li><li><span>Angels &amp; Airwaves</span><strong>47</strong><div aria-hidden="true" style="width:21.27%"></div></li></ol></div><div id="rank-3"><p class="fine">Recorded plays on YouTube Music · Top five</p><ol><li><span>CHVRCHES</span><strong>390</strong><div aria-hidden="true" style="width:100.00%"></div></li><li><span>Taylor Swift</span><strong>252</strong><div aria-hidden="true" style="width:64.62%"></div></li><li><span>Dido</span><strong>147</strong><div aria-hidden="true" style="width:37.69%"></div></li><li><span>Lissie</span><strong>92</strong><div aria-hidden="true" style="width:23.59%"></div></li><li><span>Creedence Clearwater Revival</span><strong>58</strong><div aria-hidden="true" style="width:14.87%"></div></li></ol></div></div>
+        </div>
+        <div class="record-story">
+          <h3>Who comes out on top?</h3>
+          <p>Among artists on the shelf, the Beatles lead my digital library with 221 titles. Their sole record here is <i>Abbey Road</i>. On YouTube Music, CHVRCHES lead with 390 plays, ahead of Taylor Swift’s 252.</p>
+          <p>Of the 32 named artists on vinyl, 18 also appear in both digital collections. I found 8 in neither, including Hailey Whitters, whose <i>Raised</i> and <i>Living the Dream</i> sit side by side.</p>
+          <a download href="vinyl-artists.csv">Compare all 32 artists <small>CSV ↓</small></a>
+        </div>
+      </div>
+      <div class="collection-music shelf-list">
+        <div>
+          <h3>Browse the records</h3>
+          <p>There’s a <a href="https://ozmarecords.com/collections/shop/products/voyager-golden-record-3xlp-box-set">Voyager Golden Record</a> beside the turntable. It and the <i>O Brother, Where Art Thou?</i> soundtrack are in the list below. Both have multiple artists, so I left them out of the rankings.</p>
+          <p class="fine">Each release counts once, regardless of disc count. I matched artist names across sources, grouping Bob Seger with his Silver Bullet Band credit. The streaming figures cover all songs by each artist from December 2024 to November 2026. Owning a record adds no plays.</p>
+          <a download href="vinyl.csv">Vinyl collection <small>CSV ↓</small></a>
+        </div>
+        <div>
+        <label for="record-search" hidden>Find an artist or record</label>
+        <input type="search" id="record-search" placeholder="Search the vinyl collection" aria-controls="records" hidden>
+        <div class="summary"><span role="status" id="record-count">46 releases</span><span>Title</span></div>
+        <ol tabindex="0" aria-label="Vinyl releases by artist" id="records">
+          <li><span>ABBA</span><span>Gold: Greatest Hits</span></li>
+          <li><span>Angels &amp; Airwaves</span><span>Love Part One</span></li>
+          <li><span>Angels &amp; Airwaves</span><span>Love Part Two</span></li>
+          <li><span>Billy Joel</span><span>An Innocent Man</span></li>
+          <li><span>Bleachers</span><span>Strange Desire</span></li>
+          <li><span>blink-182</span><span>Enema of the State</span></li>
+          <li><span>Bob Seger &amp; the Silver Bullet Band</span><span>Night Moves</span></li>
+          <li><span>Bon Jovi</span><span>Slippery When Wet</span></li>
+          <li><span>Bruce Springsteen</span><span>Born in the U.S.A.</span></li>
+          <li><span>Cheap Trick</span><span>At Budokan</span></li>
+          <li><span>CHVRCHES</span><span>Every Open Eye</span></li>
+          <li><span>CHVRCHES</span><span>Love Is Dead</span></li>
+          <li><span>Creedence Clearwater Revival</span><span>Chronicle</span></li>
+          <li><span>Dido</span><span>Still on My Mind</span></li>
+          <li><span>Foster the People</span><span>Torches X</span></li>
+          <li><span>Fun.</span><span>Some Nights</span></li>
+          <li><span>Guns N’ Roses</span><span>Appetite for Destruction</span></li>
+          <li><span>Hailey Whitters</span><span>Living the Dream</span></li>
+          <li><span>Hailey Whitters</span><span>Raised</span></li>
+          <li><span>Jimmy Buffett</span><span>Changes in Latitudes, Changes in Attitudes</span></li>
+          <li><span>John Williams</span><span>Home Alone (Original Motion Picture Soundtrack)</span></li>
+          <li><span>Juice WRLD</span><span>Legends Never Die</span></li>
+          <li><span>Kanye West</span><span>The College Dropout</span></li>
+          <li><span>Led Zeppelin</span><span>Presence</span></li>
+          <li><span>Lissie</span><span>My Wild West</span></li>
+          <li><span>Lorde</span><span>Pure Heroine</span></li>
+          <li><span>Manchester Orchestra</span><span>Cope</span></li>
+          <li><span>Morgan Wallen</span><span>One Thing at a Time</span></li>
+          <li><span>Noah Kahan</span><span>Stick Season</span></li>
+          <li><span>Norah Jones</span><span>Come Away with Me</span></li>
+          <li><span>Oasis</span><span>(What’s the Story) Morning Glory?</span></li>
+          <li><span>Taylor Swift</span><span>Taylor Swift</span></li>
+          <li><span>Taylor Swift</span><span>Fearless (Platinum Edition)</span></li>
+          <li><span>Taylor Swift</span><span>Speak Now</span></li>
+          <li><span>Taylor Swift</span><span>Red</span></li>
+          <li><span>Taylor Swift</span><span>1989</span></li>
+          <li><span>Taylor Swift</span><span>1989 (Taylor’s Version)</span></li>
+          <li><span>Taylor Swift</span><span>Reputation</span></li>
+          <li><span>Taylor Swift</span><span>Speak Now (Taylor’s Version)</span></li>
+          <li><span>Taylor Swift</span><span>Red (Taylor’s Version)</span></li>
+          <li><span>Taylor Swift</span><span>Fearless (Taylor’s Version)</span></li>
+          <li><span>The Beatles</span><span>Abbey Road</span></li>
+          <li><span>The Black Keys</span><span>Brothers</span></li>
+          <li><span>Thirty Seconds to Mars</span><span>This Is War</span></li>
+          <li><span>Various Artists</span><span>Voyager Golden Record</span></li>
+          <li><span>Various Artists</span><span>O Brother, Where Art Thou? (Soundtrack)</span></li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="collection-music" id="library">
       <div>
         <span class="eyebrow">From my collection</span>
-        <h2>On my shelves</h2>
+        <h2>My digital library</h2>
         <p>My local collection has a different mix. I’ve kept 221 Beatles songs alongside Eleni Mandell, Enya and The Corrs. Of my 17 Florrie tracks, 16 also turned up in my streaming history.</p>
         <p>Across 3,338 audio files, I counted 2,631 distinct titles. Of those, 403 matched a song in my YouTube Music history by artist and title. Only the streaming history contributes to the play counts.</p>
         <a download href="library.csv">Library by artist <small>CSV ↓</small></a>

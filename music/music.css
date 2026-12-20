@@ -144,3 +144,24 @@
   .music .study .fine { font-size: .88rem }
   .music .study table { font-size: .87rem }
 }
+
+#vinyl { scroll-margin-top: 1.5rem }
+#vinyl > div { min-width: 0 }
+#record-search { box-sizing: border-box; width: 100%; font: inherit; margin: .55rem 0 1rem; padding: .7rem .85rem; background: transparent; color: inherit; border: 1px solid #99958e; border-radius: .2rem }
+#record-search::placeholder { color: var(--muted) }
+#vinyl .summary, #records li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; padding-right: .55rem }
+#vinyl .summary span:last-child { text-align: left }
+#records { max-height: 21rem; overflow: auto; margin: 0; padding: 0; scrollbar-color: #b6b0a7 transparent; border-bottom: 1px solid var(--rule) }
+#records li { padding-block: .58rem; overflow-wrap: anywhere; border-top: 1px solid var(--rule); line-height: 1.4 }
+#records li[hidden] { display: none }
+#records li span:first-child { color: var(--muted) }
+.record-rank ol { margin:0; padding:0; list-style:none }
+.record-rank li { display:grid; grid-template-columns:1fr auto; gap:.3rem .6rem; padding:.45rem 0 }
+.record-rank strong { font-variant-numeric:tabular-nums }
+.record-rank li div { grid-column:1/-1; height:.38rem; background:var(--accent) }
+.record-story { padding-top:2rem }
+#vinyl .shelf-list { margin-top:3rem; padding-bottom:0 }
+#vinyl .fine { color:var(--muted); font-size:.94rem }
+#vinyl .modes { gap:.4rem }
+#vinyl button { padding:.48rem .7rem }
+@media(max-width:790px){.record-story{padding-top:1rem}}

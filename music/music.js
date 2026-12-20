@@ -71,9 +71,7 @@
   filter();
 })();
 
-(() => {
-  const toggles = document.querySelector('.modes');
-  if (!toggles) return;
+document.querySelectorAll('.modes').forEach(toggles => {
   const buttons = toggles.querySelectorAll('button');
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -85,4 +83,29 @@
     });
   }
   toggles.hidden = false;
+  buttons[0].click();
+});
+
+(() => {
+  const box = document.querySelector('#record-search');
+  if (!box) return;
+  const list = document.querySelector('#records');
+  const count = document.querySelector('#record-count');
+  const fold = value => value.normalize('NFD').replace(/[\u0300-\u036f’']/g, '')
+    .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const records = Array.from(list.children, row => ({
+    row, text: fold(Array.from(row.children, cell => cell.textContent).join(' '))
+  }));
+  box.hidden = false;
+  box.labels[0].hidden = false;
+  box.addEventListener('input', () => {
+    const terms = fold(box.value).split(' ');
+    let matches = 0;
+    for (const {row, text} of records) {
+      row.hidden = !terms.every(term => text.includes(term));
+      if (!row.hidden) matches++;
+    }
+    count.textContent = matches ? matches + (matches === 1 ? ' release' : ' releases') : 'No matches';
+    list.scrollTop = 0;
+  });
 })();
