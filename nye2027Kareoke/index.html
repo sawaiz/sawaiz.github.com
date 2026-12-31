@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Karaoke · NYE 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#482458,transparent 58%),#0e0c18;color:#fff8f1;font:16px system-ui,sans-serif;min-height:100vh}
+main{width:min(94%,1350px);margin:auto;padding:3vh 0}header,section,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,section,footer{justify-content:space-between}
+h1{font-size:clamp(28px,4vw,70px);letter-spacing:-.065em;margin:0;font-weight:900}em{color:#ff95c7}small,label,.badge{font:bold 12px monospace;letter-spacing:.1em;text-transform:uppercase;color:#b9b1cb}.badge{color:#ffeea6}button,select,.file{border:1px solid #49425b;border-radius:12px;background:#241f34;color:inherit;padding:12px 16px;font:600 15px system-ui;cursor:pointer;max-width:100%}button:hover,.file:hover{border-color:white}button:disabled{opacity:.45;cursor:default}.primary{background:#83f5d2;color:#151126;border-color:transparent}.pink{background:#ff99ca;color:#201028}article{background:#191627;border:1px solid #403853;border-radius:22px;overflow:hidden;margin:22px 0 16px}section{padding:18px 24px}strong{font-size:24px;letter-spacing:-.04em}#voice{color:#83f5d2}#goal{color:#ff95c7}canvas{display:block;width:100%;height:clamp(220px,39vh,540px);background:#12101f}#lyrics{text-align:center;padding:22px 12px;overflow-wrap:anywhere}#line{font-size:clamp(24px,3.2vw,58px);font-weight:800;letter-spacing:-.035em}#next{color:#beb5d2;margin-top:6px;font-size:clamp(16px,1.65vw,32px)}
+details{margin-top:16px;border-top:1px solid #38304b;padding:15px 0;color:#d2cce2}summary{cursor:pointer;font-weight:600}p{line-height:1.55;max-width:960px}#msg{color:#ffdea4;margin:12px 0}input[type=range]{accent-color:#83f5d2;flex:1;min-width:80px}#device{max-width:min(360px,90vw)}.file{position:relative;text-transform:none;letter-spacing:normal}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid white}#clock{font:16px monospace}meter{width:75px}#spark{width:50px;height:50px}a{color:#83f5d2}
+@media(max-width:680px){section{padding:12px;gap:8px}button,select,.file{font-size:14px;padding:10px}#spark{display:none}strong{font-size:18px}small{font-size:10px}article{margin-top:13px}header,.row{gap:7px}}
+</style>
+<main>
+<header><div class="row"><svg id="spark" viewBox="-25 -25 50 50" stroke="#ffe294" stroke-width="3"><path id="rays"/></svg><div><div class="badge">New Year's Eve &nbsp; ✦ &nbsp; 2027</div><h1>Midnight <em>Karaoke</em></h1></div></div>
+<div class="row"><button id="full">Full screen</button><button id="mic" class="primary">Enable audio input</button></div></header>
+<article>
+<section><div><small id="state">Preview</small><br><strong id="song">Sound check</strong></div><div class="row">
+<div><small>Voice</small><br><strong id="voice">—</strong></div>
+<div><small>Guide</small><br><strong id="goal">—</strong></div>
+<div><small>Pitch</small><br><strong id="diff">—</strong></div>
+<div><small>Score</small><br><strong id="score">—</strong></div></div></section>
+<canvas aria-label="Pitch over time. Mint is your voice, pink is the guide."></canvas>
+<div id="lyrics"><div id="line">Ready for your solo?</div><div id="next">Enable your input to sing, or try the visual demo.</div></div>
+</article>
+<footer><div class="row"><button id="run" class="primary">Start</button><button id="reset">Reset</button><button id="demo">Visual demo</button></div><span id="clock">0:00</span><input id="seek" aria-label="Position" type="range" min="0" max="1" value="0" step=".01" disabled><label class="file">Load files<input id="files" type="file" multiple accept="audio/*,.lrc,.json"></label></footer>
+<div id="msg" role="status">Audio stays on this device. Use a vocal-only feed for accurate pitch.</div>
+<div class="row"><select id="device" aria-label="Audio input"><option value="">Default input</option></select><select id="channel" aria-label="Vocal channel"><option value="0">Mono / Left</option><option value="1">Right</option></select><meter id="level" aria-label="Input level" min="0" max="1" value="0"></meter>
+<button id="learn">Learn guide</button><button id="save" disabled>Save guide</button><button id="clear">Clear set</button></div>
+<details><summary>How to play · Mixer routing &amp; song files</summary>
+<p>Choose Enable audio input, then select your USB mixer and the channel carrying just the singer. For a stereo split, use the other channel for the guide during learning. A full mix may track instruments. Monitor through your mixer to avoid feedback. This page never plays your microphone back.</p>
+<p><b>Free sing</b> — Press Start and play music separately. The mint trace shows detected pitch. With no guide, pitch is measured against the nearest note and scoring is off.</p>
+<p><b>Guided round</b> — Load your own backing audio and optional timestamped .lrc lyrics together. Select Learn guide and sing a reference take or feed an isolated vocal you have permission to use. Press Finish guide, switch to the singer's channel, then Start. Save guide exports only pitch and timing as JSON. Reload it alongside the same track. Start external playback manually in sync if using no backing file.</p>
+<p>Scoring accepts any octave. Silent misses count and rests are ignored. Seeking resets the score. Clear set before switching songs. The visual demo uses simulated data and makes no sound.</p>
+<a href="https://github.com/sawaiz/sawaiz.github.com/blob/master/nye2027Kareoke/index.html">Source code</a> · MIT</details></main>
+<script>
+/*
+MIT License
+Copyright (c) 2026 Midnight Karaoke contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+'use strict';
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),audio=new Audio(),rate=25;
+$('rays').setAttribute('d',Array.from({length:16},(_,i)=>{let a=i*Math.PI/8,x=Math.cos(a),y=Math.sin(a),r=i%2?16:24;return 'M'+6*x+' '+6*y+'L'+r*x+' '+r*y}).join(' '));
+let stream,ctx,an,source,split,buf,playing=false,learning=false,demo=false,t=0,start=0,last=-1,guide=[],trace=[],lyrics=[],points=0,count=0,center=60,track='',finished=false;
+const msg=s=>$('msg').textContent=s,note=n=>n==null?'—':['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][Math.round(n)%12]+(Math.floor(Math.round(n)/12)-1);
+function detect(b,sr){
+ let energy=0;for(let x of b)energy+=x*x;
+ if(energy/b.length<.000012)return null;
+ let prev=0,older=0,peak=0,lag=0;
+ for(let k=Math.floor(sr/1100);k<=Math.min(b.length-3,Math.ceil(sr/65));k++){
+ let xy=0,xx=0;for(let i=0;i<b.length-k;i+=2){let x=b[i],y=b[i+k];xy+=x*y;xx+=x*x+y*y}
+ let v=2*xy/(xx||1);
+ if(prev>.76&&prev>v&&prev>=older&&prev>peak){peak=prev;lag=k-1+.5*(older-v)/(older-2*prev+v);if(peak>.93)break}
+ older=prev;prev=v}
+ return lag?69+12*Math.log2(sr/lag/440):null
+}
+function route(){if(!split)return;split.disconnect();split.connect(an,+$('channel').value)}
+$('channel').onchange=route;
+function disconnect(){stream?.getTracks().forEach(x=>x.stop());stream=null;ctx?.close();ctx=an=split=null;$('mic').textContent='Enable audio input';$('level').value=0}
+async function connect(){
+ disconnect();$('mic').disabled=true;
+ try{
+ ctx=new AudioContext();await ctx.resume();
+ let id=$('device').value;
+ stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,channelCount:{ideal:2},echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ let settings=stream.getAudioTracks()[0].getSettings(),mono=settings.channelCount===1;
+ $('channel').options[1].disabled=mono;if(mono)$('channel').value='0';
+ source=ctx.createMediaStreamSource(stream);split=ctx.createChannelSplitter(2);source.connect(split);an=ctx.createAnalyser();an.fftSize=ctx.sampleRate>60000?4096:2048;buf=new Float32Array(an.fftSize);route();
+ let d=$('device');d.length=1;for(let x of await navigator.mediaDevices.enumerateDevices())if(x.kind==='audioinput'&&x.deviceId)d.add(new Option(x.label,x.deviceId));d.value=id||'';
+ $('mic').textContent='Disconnect';msg((mono?'Mono':(settings.channelCount||'Unknown')+' channels')+' · '+ctx.sampleRate+' Hz · Select the vocal channel, then press Start.');
+ }catch(e){disconnect();msg('Input unavailable. Check your browser and macOS microphone permissions. '+e.message)}
+ finally{$('mic').disabled=false}
+}
+$('mic').onclick=()=>{if(stream){pause();disconnect();msg('Input disconnected.')}else connect()};
+$('device').onchange=()=>{pause();connect()};
+function duration(){return Number.isFinite(audio.duration)?audio.duration:learning?0:guide.length/rate}
+function controls(){
+ $('run').textContent=playing?'Pause':finished?'Replay':t?'Resume':'Start';
+ $('state').textContent=demo?'Simulated demo':learning?'Learning':finished?'Complete':playing?'Live':t?'Paused':track||guide.length?'Ready':'Sound check';
+ $('learn').textContent=learning?'Finish guide':'Learn guide';$('save').disabled=!guide.length||learning||demo;
+ $('seek').disabled=!duration()||learning;$('seek').max=duration()||1
+}
+function pause(){playing=false;audio.pause();controls()}
+function rewind(time=0){pause();t=time;last=-1;trace=[];points=count=0;finished=false;if(audio.src)audio.currentTime=t;controls()}
+function clearSet(){rewind();if(audio.src){URL.revokeObjectURL(audio.src);audio.removeAttribute('src');audio.load()}guide=[];lyrics=[];track='';learning=demo=false;$('song').textContent='Sound check';controls();msg('Ready for a new song.')}
+$('clear').onclick=clearSet;
+function play(){
+ if(!demo&&!stream&&!audio.src&&!lyrics.length&&!guide.length){msg('Enable audio input first, or select Visual demo.');return}
+ if(finished)rewind();ctx?.resume();start=performance.now()/1000-t;playing=true;controls();
+ if(audio.src)audio.play().catch(e=>{pause();msg('Playback failed. '+e.message)})
+}
+$('run').onclick=()=>playing?pause():play();
+$('reset').onclick=()=>{if(learning)guide=[];rewind()};
+$('seek').oninput=e=>{let resume=playing;rewind(+e.target.value);if(resume)play()};
+function finish(){pause();finished=true;if(learning){learning=false;if(!guide.some(Number.isFinite)){guide=[];msg('No clear notes detected. Check the input meter and try again.')}else msg('Guide ready. Select the singer’s input and press Replay.')}controls()}
+audio.onended=finish;audio.onloadedmetadata=controls;
+$('learn').onclick=()=>{
+ if(learning)return finish();
+ if(!stream)return msg('Enable audio input before learning a guide.');
+ if(!demo&&guide.length&&!confirm('Replace the current guide?'))return;
+ if(demo)clearSet();rewind();learning=true;guide=[];msg('Learning the selected channel. Press Finish guide when done.');play()
+};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({rate,guide})],{type:'application/json'}));a.download=(track||'vocal')+'-guide.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('files').onchange=async e=>{
+ let files=[...e.target.files];e.target.value='';if(!files.length)return;
+ if(demo)clearSet();if(learning)finish();rewind();
+ try{for(let f of files){
+ if(/\.json$/i.test(f.name)){let j=JSON.parse(await f.text());if(j.rate!==rate||!Array.isArray(j.guide)||!j.guide.length||!j.guide.every(n=>n===null||Number.isFinite(n)&&n>=20&&n<=110))throw Error('Invalid guide');guide=j.guide}
+ else if(/\.lrc$/i.test(f.name)){lyrics=[];for(let s of (await f.text()).split(/\r?\n/))for(let m of s.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))lyrics.push([+m[1]*60+ +m[2],s.replace(/\[.*?\]/g,'').trim()]);lyrics.sort((a,b)=>a[0]-b[0]);if(!lyrics.length)throw Error('No timed lyrics found')}
+ else{if(audio.src)URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(f);track=f.name.replace(/\.[^.]*$/,'')}
+ }$('song').textContent=track||files[0].name;msg('Loaded '+files.map(f=>f.name).join(' · '));controls()
+ }catch(err){msg(err.message)}
+};
+$('demo').onclick=()=>{if(demo){clearSet();return}if((guide.length||track||lyrics.length)&&!confirm('Clear this set for the demo?'))return;clearSet();demo=true;$('song').textContent='Visual demo';guide=Array.from({length:500},(_,i)=>i%25>21?null:60+Math.round(4*Math.sin(Math.floor(i/25)*1.3)));msg('Simulated pitch · No audio. Select Clear set to exit.');play()};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{msg('Use your browser’s full-screen command.')}};
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+function draw(pos,n,target){
+ let w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ let preview=!demo&&!stream&&!track&&!guide.length&&!lyrics.length&&!t;
+ let focus=target??n??center;if(Math.abs(focus-center)>6)center=Math.round(focus);
+ let step=h/16,now=w*((guide.length&&!learning)||preview ? .38 : .85),unit=w/8,X=i=>now+(i/rate-pos)*unit,Y=m=>h/2-(m-center)*step;
+ g.font='12px monospace';for(let i=center-7;i<=center+7;i++){let y=Y(i);g.fillStyle=i%12===0?'#423654':'#28243b';g.fillRect(0,y,w,1);if(i%2===0){g.fillStyle='#ada4c7';g.fillText(note(i),8,y-4)}}
+ for(let i=Math.floor(pos)-8;i<pos+8;i++){g.fillStyle='#29253a';g.fillRect(X(i*rate),0,1,h)}
+ g.save();g.beginPath();g.rect(38,0,w-38,h);g.clip();
+ let lo=Math.floor(pos*rate)-210,hi=lo+425;
+ for(let i=lo;i<hi;i++){let a=preview?center+Math.round(4*Math.sin(Math.floor(i/21)*1.45)):guide[i];if(a==null||preview&&i%21===0)continue;
+ g.fillStyle=preview?'#aa608d':'#fa91c4';g.fillRect(X(i),Y(a)-4,unit/rate+.5,8)}
+ let pen=false;g.beginPath();for(let i=lo;i<=Math.floor(pos*rate);i++){
+ let a=preview?center+4*Math.sin((i-10)*1.45/21)+.23*Math.sin(i):trace[i];
+ if(a==null){pen=false;continue}g[pen?'lineTo':'moveTo'](X(i),Y(a));pen=true}
+ g.strokeStyle='#83f5d2';g.lineWidth=3;g.stroke();g.restore();
+ g.fillStyle='#ffffff88';g.fillRect(now,0,1,h);if(n!=null){g.beginPath();g.arc(now,Y(n),6,0,Math.PI*2);g.fillStyle='#83f5d2';g.fill()}
+}
+let tick=-100,live=null;
+function frame(ms){
+ requestAnimationFrame(frame);
+ if(playing)t=audio.src?audio.currentTime:performance.now()/1000-start;
+ let i=Math.floor(t*rate),a=learning?null:guide[i];
+ if(ms-tick>=18){tick=ms;live=null;if(an){an.getFloatTimeDomainData(buf);live=detect(buf,ctx.sampleRate);let peak=0;for(let x of buf)peak=Math.max(peak,Math.abs(x));$('level').value=peak}}
+ let n=demo?(a==null?null:a+.4*Math.sin(t*7)+.22*Math.cos(t*11)):live;
+ let delta=n==null?null:a==null?n-Math.round(n):n-a-12*Math.round((n-a)/12);
+ if(playing&&last!==i){
+ if(learning){while(guide.length<i)guide.push(null);guide[i]=n;}
+ trace[i]=a!=null&&n!=null?a+delta:n;
+ if(a!=null){count++;if(n!=null)points+=Math.max(0,1-Math.max(0,Math.abs(delta)-.25)/1.25)}
+ last=i;
+ }
+ $('voice').textContent=note(n);$('goal').textContent=note(a);$('diff').textContent=delta==null?'—':(delta>0?'+':'')+Math.round(delta*100)+'¢';$('score').textContent=count?Math.round(points/count*100)+'%':'—';
+ $('clock').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');if(!$('seek').disabled)$('seek').value=t;
+ let k=lyrics.findIndex(x=>x[0]>t);if(k<0)k=lyrics.length;
+ $('line').textContent=lyrics.length?lyrics[k-1]?.[1]||'♪':demo?'Follow the pink guide':learning?'Sing the reference take':finished?'Round complete':playing?'Sing along':t?'Paused':'Ready for your solo?';
+ $('next').textContent=lyrics.length?lyrics[k]?.[1]||'':demo?'The mint line shows the simulated singer.':stream||track||guide.length?'Mint · Voice   /   Pink · Guide   /   Load .lrc for lyrics':'Enable your input to sing, or try the visual demo.';
+ draw(t,n,a);if(playing&&!audio.src&&duration()&&t>=duration())finish()
+}
+requestAnimationFrame(frame);
+</script></html>
